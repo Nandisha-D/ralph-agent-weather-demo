@@ -2,6 +2,7 @@
 
 import { Command } from 'commander';
 import { getWeatherByCity } from './services/weather';
+import { displayWeather } from './display';
 
 const program = new Command();
 
@@ -33,15 +34,8 @@ program
       // Fetch weather data
       const weather = await getWeatherByCity(city, options.units as 'metric' | 'imperial');
 
-      // Display weather data (will be formatted with Chalk in Task 4)
-      console.log('\n=== Weather Information ===');
-      console.log(`City: ${weather.city}, ${weather.country}`);
-      console.log(`Temperature: ${weather.temperature}°${options.units === 'metric' ? 'C' : 'F'}`);
-      console.log(`Feels Like: ${weather.feelsLike}°${options.units === 'metric' ? 'C' : 'F'}`);
-      console.log(`Condition: ${weather.condition} - ${weather.description}`);
-      console.log(`Humidity: ${weather.humidity}%`);
-      console.log(`Wind Speed: ${weather.windSpeed} ${options.units === 'metric' ? 'm/s' : 'mph'}`);
-      console.log('===========================\n');
+      // Display weather data with colored formatting
+      displayWeather(weather, options.units as 'metric' | 'imperial');
     } catch (error: any) {
       console.error(`Error: ${error.message}`);
       process.exit(1);
