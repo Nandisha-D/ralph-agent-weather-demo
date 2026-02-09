@@ -1,7 +1,7 @@
 # Ralph Progress Log
 
 ## Current Status
-In Progress - Working on Task 3
+In Progress - Working on Task 4
 
 ## Completed Tasks
 - Task 1: Project Setup ✓
@@ -21,8 +21,17 @@ In Progress - Working on Task 3
   - Created TypeScript interfaces for weather API response (WeatherData, WeatherResponse)
   - Project compiles successfully with new weather service
 
+- Task 3: CLI Command Structure ✓
+  - Implemented main CLI entry point using Commander.js
+  - Added 'weather get <city>' command to fetch weather data
+  - Added --units flag for metric/imperial temperature units
+  - Configured help command (--help) with usage instructions
+  - Configured version flag (--version)
+  - Added error handling for missing arguments and invalid commands
+  - Project compiles successfully with CLI implementation
+
 ## Current Task
-Task 2 completed. Ready for Task 3: CLI Command Structure
+Task 3 completed. Ready for Task 4: Weather Display Formatting
 
 ## Blockers
 None
