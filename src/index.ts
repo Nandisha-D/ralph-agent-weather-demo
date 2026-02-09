@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { Command } from 'commander';
+import chalk from 'chalk';
 import { getWeatherByCity } from './services/weather';
 import { displayWeather } from './display';
 
@@ -27,7 +28,8 @@ program
     try {
       // Validate units option
       if (options.units !== 'metric' && options.units !== 'imperial') {
-        console.error('Error: Units must be either "metric" or "imperial"');
+        console.error(chalk.red.bold('\n❌ Error: ') + 'Units must be either "metric" or "imperial"');
+        console.error(chalk.gray('Example: weather get London --units metric\n'));
         process.exit(1);
       }
 
@@ -37,14 +39,15 @@ program
       // Display weather data with colored formatting
       displayWeather(weather, options.units as 'metric' | 'imperial');
     } catch (error: any) {
-      console.error(`Error: ${error.message}`);
+      console.error(chalk.red.bold('\n❌ Error: ') + error.message + '\n');
       process.exit(1);
     }
   });
 
 // Handle case where no command is provided
 program.on('command:*', function () {
-  console.error('Invalid command. Use --help to see available commands.');
+  console.error(chalk.red.bold('\n❌ Error: ') + 'Invalid command.');
+  console.error(chalk.gray('Use --help to see available commands.\n'));
   process.exit(1);
 });
 

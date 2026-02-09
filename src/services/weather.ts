@@ -73,6 +73,31 @@ export async function getWeatherByCity(
 
     const data = response.data;
 
+    // Validate response data to handle malformed responses
+    if (!data) {
+      throw new Error('Received empty response from weather API');
+    }
+
+    if (!data.name || !data.sys?.country) {
+      throw new Error('Invalid response: missing location information');
+    }
+
+    if (!data.main || typeof data.main.temp !== 'number' || typeof data.main.feels_like !== 'number' || typeof data.main.humidity !== 'number') {
+      throw new Error('Invalid response: missing or malformed temperature data');
+    }
+
+    if (!data.weather || !Array.isArray(data.weather) || data.weather.length === 0) {
+      throw new Error('Invalid response: missing weather condition data');
+    }
+
+    if (!data.weather[0].main || !data.weather[0].description) {
+      throw new Error('Invalid response: incomplete weather condition information');
+    }
+
+    if (!data.wind || typeof data.wind.speed !== 'number') {
+      throw new Error('Invalid response: missing wind data');
+    }
+
     // Format and return the weather data
     return {
       city: data.name,
