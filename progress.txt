@@ -1,7 +1,7 @@
 # Ralph Progress Log
 
 ## Current Status
-In Progress - Working on Task 2
+In Progress - Working on Task 3
 
 ## Completed Tasks
 - Task 1: Project Setup ✓
@@ -13,8 +13,16 @@ In Progress - Working on Task 2
   - Installed all dev dependencies (@types/node, typescript, ts-node)
   - Project compiles successfully with npm run build
 
+- Task 2: API Integration Setup ✓
+  - Created .env.example file with OPENWEATHER_API_KEY placeholder
+  - Created API service module (src/services/weather.ts)
+  - Implemented getWeatherByCity function with city name and units parameters
+  - Added comprehensive error handling for API failures (404, 401, 429, network errors)
+  - Created TypeScript interfaces for weather API response (WeatherData, WeatherResponse)
+  - Project compiles successfully with new weather service
+
 ## Current Task
-Task 1 completed. Ready for Task 2: API Integration Setup
+Task 2 completed. Ready for Task 3: CLI Command Structure
 
 ## Blockers
 None
